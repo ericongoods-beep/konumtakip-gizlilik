@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konum Takip · E-posta doğrulandı</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="kutu" id="kutu">
+  <div style="font-size:48px">✅</div>
+  <h1>E-postan doğrulandı</h1>
+  <p>Konum Takip uygulamasına dönüp e-posta adresin ve şifrenle giriş yapabilirsin.</p>
+</div>
+<script>
+  // Bağlantının süresi dolmuşsa Supabase adrese hata ekler.
+  var h = location.hash + location.search;
+  if (/error/.test(h)) {
+    document.getElementById('kutu').innerHTML =
+      '<div style="font-size:48px">⚠️</div><h1>Bağlantı geçersiz</h1>' +
+      '<p>Bu doğrulama bağlantısının süresi dolmuş ya da daha önce kullanılmış. ' +
+      'Uygulamada aynı e-postayla giriş yapmayı dene; gerekirse yeniden kayıt ol.</p>';
+  }
+</script>
+</body>
+</html>
