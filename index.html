@@ -18,13 +18,16 @@
   <li><b>Konum:</b> konum paylaşımı açıkken telefonun konumu, uygulama arka plandayken ve kapalıyken de (bildirim alanında bunu gösteren bir bildirim bulunur). Web panelinde "Konumumu aç"a basarsan, tarayıcının verdiği konum da panel sekmesi açık olduğu sürece aynı gruplarla paylaşılır. Sekme arka plandayken en çok bir saat boyunca son bilinen konumun gönderilebilir. "Konumumu kapat" ile ya da sekmeyi kapatarak durdurabilirsin.</li>
   <li><b>Cihaz durumu:</b> şarj seviyesi, telefonun ses modu (açık, titreşim ya da sessiz; yalnızca son hali tutulur, ses kaydı alınmaz) ve uygulamanın en son ne zaman haber verdiği.</li>
   <li><b>Grup içeriği:</b> grup adları, üyelikler, tanımladığın yerler (ör. "Ev"), yerlere giriş/çıkış ve SOS gibi olaylar, grup içi mesajlar.</li>
+  <li><b>Buluşma noktası:</b> bir buluşma oluşturursan seçtiğin nokta, yazdığın açıklama, çağırdığın kişiler ve cevapları.</li>
   <li><b>Bildirim anahtarı:</b> telefonuna bildirim gönderebilmek için Firebase Cloud Messaging'in verdiği cihaz anahtarı.</li>
 </ul>
 
 <h2>Bilgileri nasıl kullanıyoruz</h2>
 <ul>
   <li>Konumun ve cihaz durumun <b>yalnızca üyesi olduğun grupların üyeleriyle</b> paylaşılır. Gruptaki yöneticiler, grubun web panelinde de görebilir.</li>
-  <li>Bildirimler (SOS, "Güvende misin?" sorusu ve cevabı, düşük şarj, yere giriş/çıkış, mesaj, konumun açılması, paylaşımın durması) göndermek için.</li>
+  <li>Buluşma noktasını, isteği ve cevapları <b>yalnızca çağıran ve çağrılan kişiler</b> görür. "Geliyorum" diyen kişi noktaya varınca bu, çağırana ve grubun yöneticilerine bildirilir.</li>
+  <li>Grubun yöneticisiysen, hangi yerlere gidişinin gruba bildirileceğini seçebilirsin. Kapattığın yerlere giriş/çıkışını olay kaydında yalnızca sen görürsün; konumun haritada görünmeye devam eder.</li>
+  <li>Bildirimler (SOS, "Güvende misin?" sorusu ve cevabı, düşük şarj, yere giriş/çıkış, buluşma isteği ve cevabı, mesaj, konumun açılması, paylaşımın durması) göndermek için.</li>
   <li>Bilgilerin reklam için kullanılmaz, satılmaz ve kimseyle pazarlama amacıyla paylaşılmaz.</li>
 </ul>
 
@@ -32,6 +35,7 @@
 <ul>
   <li><b>Rota geçmişi ve olaylar:</b> grubun yöneticisinin seçtiği süre kadar (7, 30 veya 90 gün); süresi dolanlar her gece otomatik silinir.</li>
   <li><b>"Güvende misin?" soruları:</b> kimin, kime, ne zaman sorduğu ve verilen cevap kaydedilir. Grubun olay listesindeki kayıt yukarıdaki süre kadar saklanır; cevap kaydı, 7 günü geçtikten sonra yeni bir soru sorulduğunda, en geç grup ya da hesap silinince silinir.</li>
+  <li><b>Buluşmalar:</b> 3 saat sonra kapanır ve ekranda görünmez. Kaydı, 7 günü geçtikten sonra yeni bir buluşma oluşturulduğunda, en geç grup ya da hesap silinince silinir. Olay listesindeki kaydı yukarıdaki süre kadar saklanır.</li>
   <li><b>Son bilinen konum:</b> yeni konum geldikçe güncellenir; gruptan ayrıldığında ya da hesabın silindiğinde silinir.</li>
   <li><b>Mesajlar ve yerler:</b> grup var olduğu sürece; grup ya da hesap silinince silinir.</li>
   <li><b>Hesap bilgileri:</b> hesabın silinene kadar.</li>
