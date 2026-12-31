@@ -16,7 +16,10 @@
 <ul>
   <li><b>Hesap bilgileri:</b> adın ve e-posta adresin. Google ile giriş yaparsan Google'ın bize verdiği ad, e-posta ve profil fotoğrafı bağlantısı.</li>
   <li><b>Konum:</b> konum paylaşımı açıkken telefonun konumu, uygulama arka plandayken ve kapalıyken de (bildirim alanında bunu gösteren bir bildirim bulunur). Web panelinde "Konumumu aç"a basarsan, tarayıcının verdiği konum da panel sekmesi açık olduğu sürece aynı gruplarla paylaşılır. Sekme arka plandayken en çok bir saat boyunca son bilinen konumun gönderilebilir. "Konumumu kapat" ile ya da sekmeyi kapatarak durdurabilirsin.</li>
-  <li><b>Cihaz durumu:</b> şarj seviyesi, telefonun ses modu (açık, titreşim ya da sessiz; yalnızca son hali tutulur, ses kaydı alınmaz) ve uygulamanın en son ne zaman haber verdiği.</li>
+  <li><b>Cihaz durumu:</b> şarj seviyesi, telefonun ses modu (açık, titreşim ya da sessiz; yalnızca son hali tutulur, bunun için ses kaydı alınmaz), kaldırma korumasının açık olup olmadığı ve uygulamanın en son ne zaman haber verdiği.</li>
+  <li><b>Hareket algılayıcısı:</b> dururken yanlış konum yazılmasın diye telefon, hareket algılayıcısıyla kıpırdayıp kıpırdamadığına bakar. Bu ölçüm telefonda kalır, bize gönderilmez.</li>
+  <li><b>Sesli mesaj:</b> mikrofon yalnızca sen kayıt düğmesine basınca açılır. Kaydı gönderirsen ses saklanır ve o sohbeti görebilen kişiler dinleyebilir.</li>
+  <li><b>Davet edilen kişinin e-postası:</b> grup yöneticisi birini Gmail adresiyle davet ederse bu adres kaydedilir. Adresi yalnızca grubun yöneticileri görür. O adresle giriş yapan kişi, daveti kimin gönderdiğini ve grubun adını görür.</li>
   <li><b>Grup içeriği:</b> grup adları, üyelikler, tanımladığın yerler (ör. "Ev"), yerlere giriş/çıkış ve SOS gibi olaylar, grup içi mesajlar.</li>
   <li><b>Buluşma noktası:</b> bir buluşma oluşturursan seçtiğin nokta, yazdığın açıklama, çağırdığın kişiler ve cevapları.</li>
   <li><b>Bildirim anahtarı:</b> telefonuna bildirim gönderebilmek için Firebase Cloud Messaging'in verdiği cihaz anahtarı.</li>
@@ -26,8 +29,11 @@
 <ul>
   <li>Konumun ve cihaz durumun <b>yalnızca üyesi olduğun grupların üyeleriyle</b> paylaşılır. Gruptaki yöneticiler, grubun web panelinde de görebilir.</li>
   <li>Buluşma noktasını, isteği ve cevapları <b>yalnızca çağıran ve çağrılan kişiler</b> görür. "Geliyorum" diyen kişi noktaya varınca bu, çağırana ve grubun yöneticilerine bildirilir.</li>
+  <li><b>Yola çıkış:</b> konumunu paylaşıyorsan, en az 10 dakika durduğun bir yerden yaklaşık 100 metre uzaklaştığında grubun yöneticilerine "yola çıktı" bildirimi gidebilir.</li>
+  <li><b>Süper Sinyal:</b> konumunu görebilen bir kişi, telefonunun sesi kapalıyken 30 saniye çalmasını isteyebilir. Sen "Gördüm" deyince bu, sinyali gönderene bildirilir.</li>
+  <li><b>Kaldırma koruması (isteğe bağlı):</b> Android'in cihaz yöneticisi iznini yalnızca uygulamanın kolayca kaldırılmasını önlemek için kullanır; ekranını kilitlemez, telefonundaki verileri okumaz ve silmez. Korumayı kapatırsan ya da uygulama kaldırılmış görünürse grubun yöneticilerine haber verilir. Korumanın durumunu yalnızca sen ve yöneticiler görür.</li>
   <li>Grubun yöneticisiysen, hangi yerlere gidişinin gruba bildirileceğini seçebilirsin. Kapattığın yerlere giriş/çıkışını olay kaydında yalnızca sen görürsün; konumun haritada görünmeye devam eder.</li>
-  <li>Bildirimler (SOS, "Güvende misin?" sorusu ve cevabı, düşük şarj, yere giriş/çıkış, buluşma isteği ve cevabı, mesaj, konumun açılması, paylaşımın durması) göndermek için.</li>
+  <li>Bildirimler (SOS, "Güvende misin?" sorusu ve cevabı, düşük şarj, yere giriş/çıkış, buluşma isteği ve cevabı, yola çıkış, Süper Sinyal, grup daveti, kaldırma korumasının kapanması, mesaj, konumun açılması, paylaşımın durması) göndermek için.</li>
   <li>Bilgilerin reklam için kullanılmaz, satılmaz ve kimseyle pazarlama amacıyla paylaşılmaz.</li>
 </ul>
 
@@ -35,8 +41,11 @@
 <ul>
   <li><b>Rota geçmişi ve olaylar:</b> grubun yöneticisinin seçtiği süre kadar (7, 30 veya 90 gün); süresi dolanlar her gece otomatik silinir.</li>
   <li><b>"Güvende misin?" soruları:</b> kimin, kime, ne zaman sorduğu ve verilen cevap kaydedilir. Grubun olay listesindeki kayıt yukarıdaki süre kadar saklanır; cevap kaydı, 7 günü geçtikten sonra yeni bir soru sorulduğunda, en geç grup ya da hesap silinince silinir.</li>
-  <li><b>Buluşmalar:</b> 3 saat sonra kapanır ve ekranda görünmez. Kaydı, 7 günü geçtikten sonra yeni bir buluşma oluşturulduğunda, en geç grup ya da hesap silinince silinir. Olay listesindeki kaydı yukarıdaki süre kadar saklanır.</li>
+  <li><b>Buluşmalar:</b> gelenlerin hepsi varınca 1 saat sonra, yoksa gün sonunda (en az 3 saat sonra) kapanır ve ekranda görünmez. Kaydı, 7 günü geçtikten sonra yeni bir buluşma oluşturulduğunda, en geç grup ya da hesap silinince silinir. Olay listesindeki kaydı yukarıdaki süre kadar saklanır.</li>
   <li><b>Son bilinen konum:</b> yeni konum geldikçe güncellenir; gruptan ayrıldığında ya da hesabın silindiğinde silinir.</li>
+  <li><b>Sesli mesajlar:</b> ses kaydı 30 gün sonra silinir; sohbette yalnızca sesli mesaj gönderildiği görünür.</li>
+  <li><b>Süper Sinyal kayıtları:</b> kimin, kime, ne zaman gönderdiği kaydedilir. 7 günü geçen kayıtlar yeni bir sinyal gönderildiğinde, en geç grup ya da hesap silinince silinir.</li>
+  <li><b>Davetler:</b> davet edilen adres, davet cevaplansa ya da silinse de aynı kişiye tekrar tekrar bildirim gitmesin diye saklanır; grup ya da daveti gönderen kişinin hesabı silinince silinir. Daha önce silinmesini istersen aşağıdaki adrese yazabilirsin.</li>
   <li><b>Mesajlar ve yerler:</b> grup var olduğu sürece; grup ya da hesap silinince silinir.</li>
   <li><b>Hesap bilgileri:</b> hesabın silinene kadar.</li>
 </ul>
@@ -51,12 +60,14 @@
   <li><b>Open-Meteo:</b> haritadaki hava durumu. Harita açıkken seçtiğin kişinin, kimse seçili değilse senin, senin konumun yoksa gruptan bir kişinin konumu yaklaşık 1 kilometreye yuvarlanarak bu hizmete gönderilir. Hizmet internet adresini de görebilir. Adlar, hesap bilgileri ve kesin konum gönderilmez.</li>
   <li><b>OpenStreetMap yol hizmeti (FOSSGIS):</b> yalnızca "Burada yol tarifi al" seçeneğini kullanırsan; yolu hesaplamak için senin konumun ve gideceğin kişinin konumu, adlar olmadan bu hizmete gönderilir. Yol açık kaldığı sürece, biriniz hareket ettikçe konumlar dakikada en fazla bir kez yeniden gönderilir. Hizmet internet adresini de görebilir ve istekleri kendi kayıtlarında saklayabilir.</li>
   <li><b>Google Haritalar:</b> yalnızca "Google Haritalar ile yol tarifi al" seçeneğini kullanırsan; gideceğin kişinin konumu Google Haritalar'da açılır.</li>
+  <li><b>WhatsApp:</b> yalnızca yönetici "Davet et"e basarsa açılır; grup adı, indirme bağlantısı ve davet edilen e-posta adresi hazır mesajda yer alır. Mesajı kime göndereceğini yönetici seçer.</li>
   <li><b>GitHub:</b> uygulamanın yeni sürümleri buradan denetlenir ve indirilir. Bu sırada GitHub, telefonun internet adresini görebilir; hesap bilgilerin ve konumun ona gönderilmez.</li>
 </ul>
 
 <h2>Senin kontrolün</h2>
 <ul>
   <li>Konum iznini telefonun ayarlarından istediğin zaman kapatabilirsin; bu durumda konumun paylaşılmaz.</li>
+  <li>Kaldırma korumasını telefonun ayarlarından istediğin zaman kapatabilir, sonra uygulamayı kaldırabilirsin.</li>
   <li>Bir gruptan ayrıldığında o grubun üyeleri artık konumunu göremez.</li>
   <li><b>Hesabını ve tüm verilerini silmek için</b> kayıtlı e-posta adresinden <a href="mailto:ericongoods@gmail.com?subject=Konum%20Takip%20hesap%20silme">ericongoods@gmail.com</a> adresine "hesap silme" konulu bir e-posta gönder. İsteğin en geç 30 gün içinde yerine getirilir.</li>
 </ul>
